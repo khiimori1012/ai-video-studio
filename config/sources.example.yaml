@@ -1,0 +1,40 @@
+# AI / 科技热点自动巡检源（可用于自定义定时任务）
+
+schedule:
+  timezone: "Asia/Shanghai"
+  daily_times:
+    - "08:30"
+    - "12:30"
+  pick_top_n: 3              # 每次选择 3 个候选主题
+
+sources:
+  - name: "GitHub Trending (每日飙升开源项目)"
+    type: "web"
+    url: "https://github.com/trending?since=daily"
+    focus: "AI Agent、视频/音频模型、开发效率工具、低显存部署项目"
+
+  - name: "Hacker News 热门"
+    type: "rss"
+    url: "https://hnrss.org/frontpage?points=150"
+    focus: "开源发布、模型测评、真实工程踩坑、大厂动态"
+
+  - name: "Product Hunt 今日新品"
+    type: "web"
+    url: "https://www.producthunt.com/"
+    focus: "实用 AI 工具、独立开发者爆款"
+
+  - name: "Google / OpenAI / Anthropic 官方博客"
+    type: "manual_watchlist"
+    urls:
+      - "https://blog.google/technology/ai/"
+      - "https://openai.com/news/"
+      - "https://www.anthropic.com/news"
+
+filters:
+  must_have_angle:
+    - "普通人或开发者今天就能上手试用的工具"
+    - "有明确前后对比数据（省钱/提速/降显存/效果碾压）"
+    - "45~75 秒内能讲透，不需要长篇学术铺垫"
+  avoid:
+    - "纯融资新闻、无演示链接的画饼预告"
+    - "最近 7 天已处理过的主题"

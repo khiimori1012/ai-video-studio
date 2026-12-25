@@ -1,0 +1,163 @@
+# AI 科技热点与工具测评 - 自动化视频流水线配置模板（v1.0 正式架构）
+# 复制为 config/pipeline.yaml 后按需微调；未创建 pipeline.yaml 时默认读取本模板
+
+project:
+  name: "ai-video-studio"
+  language: "zh-CN"              # 统一输出中文内容（小红书 + X）
+  niche: "AI/科技热点解读、工具测评"
+  channel_brand: "示例频道"     # 视频角标与封面品牌名，可改成你的账号名
+
+# 运行模式：
+# - mock      : 示例分镜在本地生成，默认配音需要联网
+# - fast      : 使用在线生成服务，请先配置密钥并核对费用
+# - colab_gpu : 显卡精制模式（首选 scripts/colab/run_colab_ab.py 走 Colab A100/L4 双通道：A 后期 60fps 补帧超分调色 + B 开源 Wan2.2/FLUX.2 无审核生成；Drive 队列作为备选）
+runtime:
+  mode: "mock"
+  renderer: "remotion"           # 默认 remotion（30fps 电影级 MG 动态视频，彻底告别幻灯片与跳框）| ffmpeg_pillow（极速兜底）
+  visual_style: "warm_magazine"  # 暖白杂志风，保留旧配置拼写兼容
+  output_dir: "outputs"
+  work_dir: "work"
+  fps: 30
+  max_revisions: 2               # 最多自动返工 2 轮，超过后转人工复核
+  colab_sla_hours: 4.0           # Colab 热点保鲜闹钟：排队超 4 小时未回传则提醒切 fast 模式
+
+# 1. 文案与快节奏分镜（每镜 4~7 秒，共 8 镜告别 PPT 感；强制携带事实证据锁）
+script:
+  provider: "mock"               # 可选: mock | gemini
+  gemini_model: "gemini-3.8-flash"
+  target_duration_sec: 55
+  scene_count: 8
+
+# 2. 口播配音（全程纯声音口播）
+voice:
+  provider: "edge_tts"           # 可选: edge_tts(免费神经语音) | gemini_tts(在线配音) | colab_fish_speech(免费显卡克隆自己声音) | mock_macos_say(离线保底)
+  edge_tts_voice: "zh-CN-YunxiNeural"  # 推荐: zh-CN-YunxiNeural(阳光男) | zh-CN-YunjianNeural(磁性男) | zh-CN-XiaoxiaoNeural(自然女)
+  edge_tts_rate: "+8%"
+  edge_tts_pitch: "+0Hz"
+  gemini_tts_model: "gemini-3.8-flash-tts"
+  gemini_tts_voice: "Puck"
+  gemini_tts_style: "用自然、接地气、略带节奏感和真实呼吸停顿的中文科技博主聊天口吻讲出来，中英文技术词自然衔接，不要新闻播音腔和机械感。"
+  macos_voice: "Tingting"
+  macos_rate: 205
+  fish_speech_ref_audio: "assets/voice_ref/my_voice.wav"
+  fish_speech_ref_text: ""
+
+# 3. 精准字幕与极克制转场音效（SFX）
+subtitles:
+  prefer_word_boundaries: true   # 优先吃 edge-tts 原生毫秒时间戳，有 faster-whisper 时对真人/克隆音频自动词级打轴
+  use_faster_whisper: false      # 安装 faster-whisper 后可改为 true，用于 Gemini TTS / Fish-Speech 词级对齐
+  whisper_model: "small"
+
+sfx:
+  enabled: true                  # 切镜/弹窗时叠 0.2s 轻微科技音效，显著提升成片节奏感
+  volume_db: -14.0
+  cache_dir: "assets/sfx"
+
+# 4. 背景音乐（可使用已授权的本地音乐或按需配置在线服务）
+music:
+  provider: "mock_synth"         # 可选: flow_vault | google_lyria | local_library | mock_synth
+  lyria_model: "lyria-3-clip-preview"
+  style_prompt: "Modern minimalist tech podcast background beat, subtle synth pulse, clean upbeat rhythm, no vocals"
+  bgm_volume_db: -18.0
+  ducking_enabled: true          # 人声闪避：说话自动压低音乐，停顿自动浮起
+  local_library_dir: "assets/bgm_cache"
+
+# 5. Flow 示例设置，使用前请按账号实际额度调整
+flow_generation:
+  max_credits_per_video: 1000    # 单条视频的参考预算
+  preferred_video_model: "omni_1_2_flash"  # 现役最高阶主力（支持 3~15s 长镜 + 最多 7 张参考图）
+  preferred_video_resolution: "720p"       # 正式正片锁定 720p 高质量档（3 积分/秒，禁用 360p 直接进正片）
+  fallback_video_model: "veo_3_1_lite"     # 现役轻量备选（8s 5 积分，仅作简单空镜/兜底）
+  retired_models_blocked:                  # 2026-12-09 实查已标注 Leaving Dec 8 下线，禁止默认调用
+    - "omni_flash"
+    - "veo_3_1_fast"
+    - "veo_3_1_quality"
+  variants_per_shot_min: 2       # 核心镜头每镜刷 2~4 版择优，淘汰穿帮/僵硬废片
+  variants_per_shot_max: 4
+  allow_4k_upscale_for_hero_shots: true    # 重点开场与主体镜头按需开放 4K 放大（约 50 积分/镜）
+  preferred_image_model_mcp: "nano3"       # gflow CLI/MCP（v0.116.0）无人值守现役默认 Nano Banana 3 生图（0 积分，严禁降级 nano2-lite）
+  preferred_image_model_web: "Nano Banana 3"  # Flow 网页端现役最新最高阶生图（1k/2k，0 积分）
+  require_new_isolated_project: true       # 每次使用独立项目，保留已有作品
+
+flow_vault:
+  inbox_dir: "assets/flow_inbox"
+  vault_dir: "assets/flow_vault"
+  video_cooldown_days: 14        # 同段 Flow 片头/转场视频 14 天内绝不重复使用
+  cover_cooldown_days: 21        # 同张 Nano Banana 封面底图 21 天内绝不重复使用
+  music_cooldown_days: 7         # 同首 Flow Music 背景音乐 7 天内尽量轮换
+
+# 6. 视觉积木与安全区排版
+visual:
+  provider: "mock_cards"         # 可选: mock_cards | flow_vault | google_video_api | colab_wan22
+  nano_banana_model: "gemini-nano-banana-2.1"
+  google_video_model: "gemini-omni-1.2-flash"
+  colab_video_model: "Wan-AI/Wan2.2-TI2V-5B-Diffusers"
+  font_candidates:
+    - "/System/Library/Fonts/STHeiti Medium.ttc"
+    - "/System/Library/Fonts/Hiragino Sans GB.ttc"
+    - "/System/Library/Fonts/Supplemental/Arial Unicode.ttf"
+
+# 6.5 MiniMax 可选视频服务，仅调用视频接口
+minimax_video:
+  enabled: true                  # 请自行核对订阅是否包含视频额度
+  require_subscription_key: true # 安全硬闸：默认只接受 sk-cp- 订阅 Key，防止误填按量 Key 扣钱包余额
+  daily_free_limit: 3            # 北京时间每天硬上限 3 条（严格对应控制台「视频赠送 0/3」）
+  base_url: "https://api.minimax.cn"
+  model: "MiniMax-Hailuo-2.3"    # 兼容 TokenPlanMax 每日赠送池的 1080P 6秒无水印模型
+  resolution: "1080P"
+  duration_sec: 6
+  quota_ledger: "assets/ultra_cache/minimax_video_daily_quota.json"
+
+# 7. 双平台导出规格（内置小红书防遮挡安全区 + X 主推文禁外链规范）
+platforms:
+  xiaohongshu:
+    enabled: true
+    width: 1080
+    height: 1920                 # 9:16 竖屏
+    cover_width: 1080
+    cover_height: 1440           # 3:4 小红书高点击封面
+    # 小红书手机端防遮挡安全区（避开顶部状态栏、右侧点赞收藏栏、底部正文/标签栏）
+    safe_zone:
+      top_px: 175
+      bottom_px: 420
+      left_px: 64
+      right_px: 148
+    publish_mode: "bundle_only"  # 安全默认: bundle_only | draft_semi_auto
+  x:
+    enabled: true
+    width: 1920
+    height: 1080                 # 16:9 横屏
+    strip_url_from_main_post: true # X 防降权铁律：主推文绝不塞外链，外链自动进 Thread 第 1 条
+    publish_mode: "bundle_only"  # 安全默认: bundle_only | official_api
+
+# 8. Google Colab A+B 双显卡通道设置（示例使用 A100/L4，Drive 作为备选）
+colab_ab:
+  orchestrator: "scripts/colab/run_colab_ab.py"
+  preferred_gpu: "A100"          # 优先 A100，若无配额自动降级 L4
+  fallback_gpu: "L4"
+  channel_a:                     # 通道 A：Flow 高阶动态片段后期电影级提质
+    enabled: true
+    script: "scripts/colab/remote_channel_a_post.py"
+    target_fps: 60               # 60fps 丝滑补帧（RIFE v4.26 官方权重，消除 AI 帧间顿挫）
+    interp_engine: "auto"        # auto(CUDA用RIFE v4.26，无GPU回退FFmpeg光流)
+    upscale: "auto"              # auto(720p自动Real-ESRGAN x2超分，已有4K自动跳过)
+    target_res: "1080p"          # 默认输出 1080p（支持 1080p | 2k | 4k | source）
+    grade: "warm_editorial"      # 贴合暖白杂志浅色风的清亮电影调色（可选 cinematic_clean | neutral）
+    crf: 16
+  channel_b:                     # 通道 B：开源无审核重型视频 / 图生视频大模型补拍
+    enabled: true
+    script: "scripts/colab/remote_channel_b_gen.py"
+    preset: "auto"               # auto(A100 80G选14B，L4 24G选5B) | l4_5b | a100_14b | flux_wan_i2v
+    default_5b_model: "Wan-AI/Wan2.2-TI2V-5B-Diffusers"
+    flagship_14b_i2v_model: "Wan-AI/Wan2.2-I2V-A14B-Diffusers"
+    flagship_14b_t2v_model: "Wan-AI/Wan2.2-T2V-A14B-Diffusers"
+    uncensored_image_model: "black-forest-labs/FLUX.2-klein-4B"   # 免 HF Token 开源生图 -> 接 Wan I2V
+    alt_image_model: "Tongyi-MAI/Z-Image-Turbo"
+    default_variants: 2
+    chain_channel_a: true        # 出片后同机直通通道 A 补帧 60fps + 超分调色
+
+colab_bridge:
+  drive_root_name: "ai-video-studio"
+  pending_subdir: "pending"
+  done_subdir: "done"
+  use_orca_drive_cli: true

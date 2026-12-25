@@ -1,0 +1,36 @@
+{
+  "name": "ai-video-studio-remotion",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "render": "remotion render src/index.ts",
+    "typecheck": "tsc --noEmit",
+    "sync:library": "node scripts/sync-components-json.mjs",
+    "generate:posters": "node scripts/generate-lab-posters.mjs"
+  },
+  "dependencies": {
+    "@react-three/fiber": "9.8.2",
+    "@remotion/cli": "4.0.549",
+    "@remotion/gsap": "4.0.549",
+    "@remotion/media-utils": "4.0.549",
+    "@remotion/paths": "4.0.549",
+    "@remotion/player": "4.0.549",
+    "@remotion/rough-notation": "4.0.549",
+    "@remotion/three": "4.0.549",
+    "@remotion/transitions": "4.0.549",
+    "d3": "7.9.2",
+    "gsap": "3.15.1",
+    "react": "19.0.0",
+    "react-dom": "19.0.0",
+    "remotion": "4.0.549",
+    "roughjs": "4.6.6",
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "@types/d3": "7.4.3",
+    "@types/react": "19.0.0",
+    "@types/three": "0.187.0",
+    "typescript": "^5.7.0"
+  }
+}

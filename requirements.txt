@@ -1,0 +1,9 @@
+# 核心轻量依赖（本地模拟与高自然度中文神经语音口播必需）
+Pillow>=10.0.0
+PyYAML>=6.0.1
+edge-tts>=6.1.12            # 微软免费在线自然中文神经语音（零显卡告别机械音）
+
+# --- 以下为切换到真实在线 API 时按需取消注释安装 ---
+# google-genai>=1.0.0       # Google Gemini 文案 / Gemini 播客级自然人声 / Lyria 音乐 / 官方视频接口
+# faster-whisper>=1.0.3     # 精准逐字语音打轴字幕
+# httpx>=0.27.0             # 调用 X API 或触发 Webhook

@@ -1,0 +1,472 @@
+{
+  "schemaVersion": 1,
+  "generatedFrom": "remotion/src/library/registry.ts",
+  "components": [
+    {
+      "id": "rough-highlight-callout",
+      "name": "暖白手绘圈注高亮",
+      "category": "annotation",
+      "engine": [
+        "remotion",
+        "roughjs"
+      ],
+      "aspectRatios": [
+        "9:16",
+        "16:9"
+      ],
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "durationInFrames": 120,
+      "description": "暖白纸面手绘荧光笔高亮、圆框圈重点与逐帧描边箭头指向，适合拆解核心结论。",
+      "sourcePath": "remotion/src/library/components/annotation/RoughHighlightCallout.tsx",
+      "warmThemeCompliant": true
+    },
+    {
+      "id": "rough-sketch-card",
+      "name": "暖白手绘要点勾选卡",
+      "category": "annotation",
+      "engine": [
+        "remotion",
+        "roughjs"
+      ],
+      "aspectRatios": [
+        "9:16",
+        "16:9"
+      ],
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "durationInFrames": 120,
+      "description": "固定 seed 手绘边框清单卡片配合逐帧勾选勾线动效，适合三步总结与核对清单段。",
+      "sourcePath": "remotion/src/library/components/annotation/RoughSketchCard.tsx",
+      "warmThemeCompliant": true
+    },
+    {
+      "id": "gsap-stagger-reveal",
+      "name": "GSAP 多卡弹性交错弹入",
+      "category": "typography",
+      "engine": [
+        "remotion",
+        "gsap"
+      ],
+      "aspectRatios": [
+        "9:16",
+        "16:9"
+      ],
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "durationInFrames": 120,
+      "description": "使用官方 @remotion/gsap useGsapTimeline 驱动多行标题与三卡弹性交错滑入及焦点聚光灯。",
+      "sourcePath": "remotion/src/library/components/typography/GsapStaggerReveal.tsx",
+      "warmThemeCompliant": true
+    },
+    {
+      "id": "mock-cursor-code-sync",
+      "name": "模拟光标点击与代码同步高亮",
+      "category": "ui-interaction",
+      "engine": [
+        "remotion",
+        "gsap"
+      ],
+      "aspectRatios": [
+        "9:16",
+        "16:9"
+      ],
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "durationInFrames": 120,
+      "description": "模拟精致指针移动点击按钮并同步高亮代码行与状态输出，适合工具教学与命令行演示段。",
+      "sourcePath": "remotion/src/library/components/ui-interaction/MockCursorCodeSync.tsx",
+      "warmThemeCompliant": true
+    },
+    {
+      "id": "d3-morph-metric-chart",
+      "name": "D3 原地变形柱状数据图",
+      "category": "data-viz",
+      "engine": [
+        "remotion",
+        "d3"
+      ],
+      "aspectRatios": [
+        "9:16",
+        "16:9"
+      ],
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "durationInFrames": 120,
+      "description": "纯 D3 比例尺数学计算 + React SVG 原地连续变形柱图，含旧基准淡灰虚线残影与数字滚动对照。",
+      "sourcePath": "remotion/src/library/components/data-viz/D3MorphMetricChart.tsx",
+      "warmThemeCompliant": true
+    },
+    {
+      "id": "three-warm-floating-stage",
+      "name": "暖白磨砂 3D 悬浮卡片舞台",
+      "category": "three-3d",
+      "engine": [
+        "remotion",
+        "three"
+      ],
+      "aspectRatios": [
+        "9:16",
+        "16:9"
+      ],
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "durationInFrames": 120,
+      "description": "基于 @remotion/three 与 React Three Fiber v9 的暖白磨砂 3D 悬浮卡片与柔和波纹网格，支持 ANGLE 硬件加速。",
+      "sourcePath": "remotion/src/library/components/three-3d/ThreeWarmFloatingStage.tsx",
+      "warmThemeCompliant": true
+    },
+    {
+      "id": "bento-wall-lightup",
+      "name": "整墙模块原位点亮",
+      "category": "ui-entrance",
+      "engine": [
+        "remotion"
+      ],
+      "aspectRatios": [
+        "9:16",
+        "16:9"
+      ],
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "durationInFrames": 150,
+      "posterFrame": 108,
+      "description": "六块监控卡先暗后亮，沿边流光带出各项实测数据。",
+      "sourcePath": "remotion/src/library/components/ui-entrance/BentoWallLightup.tsx",
+      "warmThemeCompliant": true,
+      "themes": [
+        "warm-editorial",
+        "cool-minimal",
+        "obsidian-tech"
+      ],
+      "narrativeRelations": [
+        "功能总览",
+        "工具全貌",
+        "模块逐一亮灯"
+      ],
+      "upstreamAttribution": {
+        "repo": "Vincentwei1021/video-shotcraft",
+        "license": "Apache-2.0",
+        "recipe": "ui-entrance/wall-reveal-moves",
+        "url": "https://github.com/Vincentwei1021/video-shotcraft/blob/16e66b021d9d33096c06a45afcfe5615e581dc72/references/shots/ui-entrance/wall-reveal-moves.md"
+      }
+    },
+    {
+      "id": "radial-pulse-grid",
+      "name": "点阵波纹扩散上电",
+      "category": "ui-entrance",
+      "engine": [
+        "remotion"
+      ],
+      "aspectRatios": [
+        "9:16",
+        "16:9"
+      ],
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "durationInFrames": 120,
+      "posterFrame": 64,
+      "description": "节点从一处向外亮起，再从边缘汇回中心。",
+      "sourcePath": "remotion/src/library/components/ui-entrance/RadialPulseGrid.tsx",
+      "warmThemeCompliant": true,
+      "themes": [
+        "warm-editorial",
+        "cool-minimal",
+        "obsidian-tech"
+      ],
+      "narrativeRelations": [
+        "系统上电",
+        "覆盖扩散",
+        "节点传播",
+        "章节转场"
+      ],
+      "upstreamAttribution": {
+        "repo": "Vincentwei1021/video-shotcraft",
+        "license": "Apache-2.0",
+        "recipe": "ui-entrance/radial-wave",
+        "url": "https://github.com/Vincentwei1021/video-shotcraft/blob/16e66b021d9d33096c06a45afcfe5615e581dc72/references/shots/ui-entrance/radial-wave.md"
+      }
+    },
+    {
+      "id": "progressive-spec-card",
+      "name": "详情比价卡逐字段装配",
+      "category": "ui-entrance",
+      "engine": [
+        "remotion"
+      ],
+      "aspectRatios": [
+        "9:16",
+        "16:9"
+      ],
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "durationInFrames": 172,
+      "posterFrame": 124,
+      "description": "从图标填到报价，划掉旧价，再把关键卖点逐行标亮。",
+      "sourcePath": "remotion/src/library/components/ui-entrance/ProgressiveSpecCard.tsx",
+      "warmThemeCompliant": true,
+      "themes": [
+        "warm-editorial",
+        "cool-minimal",
+        "obsidian-tech"
+      ],
+      "narrativeRelations": [
+        "主机比价",
+        "收费变免费",
+        "卖点拆解"
+      ],
+      "upstreamAttribution": {
+        "repo": "Vincentwei1021/video-shotcraft",
+        "license": "Apache-2.0",
+        "recipe": "ui-entrance/product-card-progressive-assemble",
+        "url": "https://github.com/Vincentwei1021/video-shotcraft/blob/16e66b021d9d33096c06a45afcfe5615e581dc72/references/shots/ui-entrance/product-card-progressive-assemble.md"
+      }
+    },
+    {
+      "id": "perspective-ui-glide",
+      "name": "2.5D 倾角界面掠过贴落",
+      "category": "camera",
+      "engine": [
+        "remotion"
+      ],
+      "aspectRatios": [
+        "9:16",
+        "16:9"
+      ],
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "durationInFrames": 135,
+      "posterFrame": 78,
+      "description": "控制台沿斜面匀速滑过，悬浮注解逐一贴回页面。",
+      "sourcePath": "remotion/src/library/components/camera/PerspectiveUiGlide.tsx",
+      "warmThemeCompliant": true,
+      "themes": [
+        "warm-editorial",
+        "cool-minimal",
+        "obsidian-tech"
+      ],
+      "narrativeRelations": [
+        "界面巡礼",
+        "后台走查",
+        "长网页演示"
+      ],
+      "upstreamAttribution": {
+        "repo": "Vincentwei1021/video-shotcraft",
+        "license": "Apache-2.0",
+        "recipe": "camera/steep-tilt-glide + camera/graze-face-tour",
+        "url": "https://github.com/Vincentwei1021/video-shotcraft/blob/16e66b021d9d33096c06a45afcfe5615e581dc72/references/shots/camera/steep-tilt-glide.md"
+      }
+    },
+    {
+      "id": "multiplane-depth-stage",
+      "name": "多层视差景深焦点推进",
+      "category": "camera",
+      "engine": [
+        "remotion"
+      ],
+      "aspectRatios": [
+        "9:16",
+        "16:9"
+      ],
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "durationInFrames": 150,
+      "posterFrame": 118,
+      "description": "三层卡片错速移动，选中方案居中后抬升。",
+      "sourcePath": "remotion/src/library/components/camera/MultiplaneDepthStage.tsx",
+      "warmThemeCompliant": true,
+      "themes": [
+        "warm-editorial",
+        "cool-minimal",
+        "obsidian-tech"
+      ],
+      "narrativeRelations": [
+        "方案横评",
+        "锁定主角",
+        "特性浏览"
+      ],
+      "upstreamAttribution": {
+        "repo": "Vincentwei1021/video-shotcraft",
+        "license": "Apache-2.0",
+        "recipe": "camera/depth-layer-moves",
+        "url": "https://github.com/Vincentwei1021/video-shotcraft/blob/16e66b021d9d33096c06a45afcfe5615e581dc72/references/shots/camera/depth-layer-moves.md"
+      }
+    },
+    {
+      "id": "before-after-scrub",
+      "name": "前后对比滑块拉幕",
+      "category": "data-viz",
+      "engine": [
+        "remotion"
+      ],
+      "aspectRatios": [
+        "9:16",
+        "16:9"
+      ],
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "durationInFrames": 150,
+      "posterFrame": 96,
+      "description": "先快甩再慢扫，在同一位置对照优化前后的表现。",
+      "sourcePath": "remotion/src/library/components/data-viz/BeforeAfterScrub.tsx",
+      "warmThemeCompliant": true,
+      "themes": [
+        "warm-editorial",
+        "cool-minimal",
+        "obsidian-tech"
+      ],
+      "narrativeRelations": [
+        "前后对比",
+        "提速实测",
+        "画质增强"
+      ],
+      "upstreamAttribution": {
+        "repo": "Vincentwei1021/video-shotcraft",
+        "license": "Apache-2.0",
+        "recipe": "data/before-after-slider-scrub",
+        "url": "https://github.com/Vincentwei1021/video-shotcraft/blob/16e66b021d9d33096c06a45afcfe5615e581dc72/references/shots/data/before-after-slider-scrub.md"
+      }
+    },
+    {
+      "id": "live-oscilloscope-spike",
+      "name": "实时波形流线尖峰告警",
+      "category": "data-viz",
+      "engine": [
+        "remotion"
+      ],
+      "aspectRatios": [
+        "9:16",
+        "16:9"
+      ],
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "durationInFrames": 165,
+      "posterFrame": 110,
+      "description": "实时波形记录突发延迟，刹停后保留峰值和原因。",
+      "sourcePath": "remotion/src/library/components/data-viz/LiveOscilloscopeSpike.tsx",
+      "warmThemeCompliant": true,
+      "themes": [
+        "warm-editorial",
+        "cool-minimal",
+        "obsidian-tech"
+      ],
+      "narrativeRelations": [
+        "实时监控",
+        "延迟暴涨",
+        "故障复盘"
+      ],
+      "upstreamAttribution": {
+        "repo": "Vincentwei1021/video-shotcraft",
+        "license": "Apache-2.0",
+        "recipe": "data/chart-live-moves",
+        "url": "https://github.com/Vincentwei1021/video-shotcraft/blob/16e66b021d9d33096c06a45afcfe5615e581dc72/references/shots/data/chart-live-moves.md"
+      }
+    },
+    {
+      "id": "axis-shock-growth",
+      "name": "折线爆表冲顶与轴重标",
+      "category": "data-viz",
+      "engine": [
+        "remotion"
+      ],
+      "aspectRatios": [
+        "9:16",
+        "16:9"
+      ],
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "durationInFrames": 165,
+      "posterFrame": 120,
+      "description": "折线冲过旧上限，换算刻度后直接读出提升倍数。",
+      "sourcePath": "remotion/src/library/components/data-viz/AxisShockGrowth.tsx",
+      "warmThemeCompliant": true,
+      "themes": [
+        "warm-editorial",
+        "cool-minimal",
+        "obsidian-tech"
+      ],
+      "narrativeRelations": [
+        "增长爆表",
+        "性能翻倍",
+        "效率对比"
+      ],
+      "upstreamAttribution": {
+        "repo": "Vincentwei1021/video-shotcraft",
+        "license": "Apache-2.0",
+        "recipe": "data/chart-live-moves",
+        "url": "https://github.com/Vincentwei1021/video-shotcraft/blob/16e66b021d9d33096c06a45afcfe5615e581dc72/references/shots/data/chart-live-moves.md"
+      }
+    },
+    {
+      "id": "gauge-selftest-readout",
+      "name": "仪表盘满弧自检读数",
+      "category": "data-viz",
+      "engine": [
+        "remotion"
+      ],
+      "aspectRatios": [
+        "9:16",
+        "16:9"
+      ],
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "durationInFrames": 140,
+      "posterFrame": 95,
+      "description": "三根指针依次扫满刻度，回摆定住时揭晓读数。",
+      "sourcePath": "remotion/src/library/components/data-viz/GaugeSelftestReadout.tsx",
+      "warmThemeCompliant": true,
+      "themes": [
+        "warm-editorial",
+        "cool-minimal",
+        "obsidian-tech"
+      ],
+      "narrativeRelations": [
+        "跑分揭晓",
+        "仪表自检",
+        "多维指标"
+      ],
+      "upstreamAttribution": {
+        "repo": "Vincentwei1021/video-shotcraft",
+        "license": "Apache-2.0",
+        "recipe": "data/gauge-readout-moves",
+        "url": "https://github.com/Vincentwei1021/video-shotcraft/blob/16e66b021d9d33096c06a45afcfe5615e581dc72/references/shots/data/gauge-readout-moves.md"
+      }
+    }
+  ],
+  "reproductions": [
+    {
+      "id": "warm-ribbon-wave-demo",
+      "name": "暖白丝带波纹复刻演示",
+      "category": "transition",
+      "engine": [
+        "remotion"
+      ],
+      "aspectRatios": [
+        "9:16",
+        "16:9"
+      ],
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "durationInFrames": 120,
+      "description": "原创非侵权复刻演示组件：暖白丝带路径演化 + 节奏波纹卡点，供板块三「原片 vs 复刻」左右对比与一键入库验证。",
+      "sourcePath": "remotion/src/library/reproductions/WarmRibbonWaveDemo.tsx",
+      "warmThemeCompliant": true
+    }
+  ]
+}
